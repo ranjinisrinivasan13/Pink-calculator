@@ -1,0 +1,380 @@
+
+/* ===== GENERAL PAGE DESIGN ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(255, 240, 245, 0.35),
+            rgba(255, 228, 236, 0.35)
+        ),
+        url("image/floral-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+
+/* ===== FLOATING FLOWERS ===== */
+
+.flowers {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.flowers span {
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.6;
+    animation: flowerFloat 7s ease-in-out infinite;
+}
+
+.flowers span:nth-child(1) {
+    top: 8%;
+    left: 8%;
+}
+
+.flowers span:nth-child(2) {
+    top: 20%;
+    right: 10%;
+    animation-delay: 1s;
+}
+
+.flowers span:nth-child(3) {
+    bottom: 15%;
+    left: 12%;
+    animation-delay: 2s;
+}
+
+.flowers span:nth-child(4) {
+    bottom: 10%;
+    right: 8%;
+    animation-delay: 3s;
+}
+
+.flowers span:nth-child(5) {
+    top: 48%;
+    left: 3%;
+    animation-delay: 1.5s;
+}
+
+.flowers span:nth-child(6) {
+    top: 65%;
+    right: 5%;
+    animation-delay: 2.5s;
+}
+
+.flowers span:nth-child(7) {
+    top: 5%;
+    left: 48%;
+    animation-delay: 3.5s;
+}
+
+.flowers span:nth-child(8) {
+    bottom: 3%;
+    left: 48%;
+    animation-delay: 1.2s;
+}
+
+.flowers span:nth-child(9) {
+    top: 35%;
+    right: 20%;
+    animation-delay: 4s;
+}
+
+.flowers span:nth-child(10) {
+    bottom: 35%;
+    left: 22%;
+    animation-delay: 2s;
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+
+
+/* ===== FLOATING HEARTS ===== */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hearts span {
+    position: absolute;
+    bottom: -50px;
+    color: #d96c9d;
+    opacity: 0.5;
+    font-size: 28px;
+    animation: floatHeart 10s linear infinite;
+}
+
+.hearts span:nth-child(1) {
+    left: 15%;
+}
+
+.hearts span:nth-child(2) {
+    left: 30%;
+    animation-delay: 2s;
+}
+
+.hearts span:nth-child(3) {
+    left: 50%;
+    animation-delay: 4s;
+}
+
+.hearts span:nth-child(4) {
+    left: 65%;
+    animation-delay: 1s;
+}
+
+.hearts span:nth-child(5) {
+    left: 80%;
+    animation-delay: 3s;
+}
+
+.hearts span:nth-child(6) {
+    left: 95%;
+    animation-delay: 5s;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* ===== CALCULATOR CARD ===== */
+
+.calculator {
+    position: relative;
+    z-index: 2;
+    width: 340px;
+    padding: 25px;
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(12px);
+
+    border: 2px solid #f8c8dc;
+
+    box-shadow:
+        0 15px 40px rgba(217, 108, 157, 0.25),
+        0 0 25px rgba(239, 167, 197, 0.3);
+
+    animation: appear 1s ease;
+}
+
+
+/* ===== HEADING ===== */
+
+.bow {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 25px;
+    color: #c65386;
+}
+
+.subtitle {
+    text-align: center;
+    color: #d98bad;
+    font-size: 13px;
+    margin: 7px 0 20px;
+}
+
+
+/* ===== CALCULATOR DISPLAY ===== */
+
+#display {
+    width: 100%;
+    height: 70px;
+    border: none;
+    outline: none;
+    border-radius: 16px;
+
+    background: #fff0f5;
+    color: #b34c7c;
+
+    text-align: right;
+    font-size: 28px;
+    padding: 15px;
+    margin-bottom: 20px;
+
+    box-shadow:
+        inset 0 3px 8px rgba(217, 108, 157, 0.1);
+}
+
+
+/* ===== BUTTON GRID ===== */
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+
+/* ===== NORMAL BUTTONS ===== */
+
+button {
+    height: 58px;
+    border: none;
+    border-radius: 17px;
+
+    background: #fce0eb;
+    color: #a84370;
+
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+    box-shadow:
+        0 4px 10px rgba(217, 108, 157, 0.15);
+}
+
+
+/* ===== GLOWING EFFECT ===== */
+
+button:hover {
+    background: #f3b4ce;
+    color: white;
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 10px #efa7c5,
+        0 0 20px #f8c8dc,
+        0 0 30px rgba(217, 108, 157, 0.4);
+}
+
+button:active {
+    transform: scale(0.92);
+}
+
+
+/* ===== SPECIAL BUTTONS ===== */
+
+.special {
+    background: #f8c8dc;
+    color: #a84370;
+}
+
+
+/* ===== OPERATORS ===== */
+
+.operator {
+    background: #efa7c5;
+    color: white;
+}
+
+
+/* ===== EQUAL BUTTON ===== */
+
+.equal {
+    grid-column: span 2;
+
+    background: linear-gradient(
+        135deg,
+        #e88bb3,
+        #d96c9d
+    );
+
+    color: white;
+}
+
+.equal:hover {
+    background: #d96c9d;
+
+    box-shadow:
+        0 0 12px #e88bb3,
+        0 0 25px #d96c9d;
+}
+
+
+/* ===== FOOTER ===== */
+
+.footer {
+    text-align: center;
+    color: #d98bad;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+
+/* ===== ENTRANCE ANIMATION ===== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ===== MOBILE RESPONSIVE DESIGN ===== */
+
+@media (max-width: 400px) {
+    .calculator {
+        width: 90%;
+        padding: 18px;
+    }
+
+    button {
+        height: 53px;
+    }
+
+    .flowers span {
+        font-size: 28px;
+    }
+}
+
+
+
+
